@@ -1,88 +1,151 @@
-//Elementos
-    const input = document.querySelector("#task");
-    const taskForm = document.querySelector("#task-form");
-    const tipo = document.querySelector("#task-type");
-    const newCategoryInput = document.querySelector("#new-category");
-    const categoryForm = document.querySelector("#category-form");
-    const main = document.querySelector("main");
+// 1. SELETORES
+const formCat = document.querySelector("#category-form");
+const formTask = document.querySelector("#task-form");
+const mainContainer = document.querySelector("#app-container");
+const selectCat = document.querySelector("#task-type");
 
-    //Evento: ADICIONAR TAREFAS
+// 2. O ESTADO (Dados)
+let categorias = []; 
+let filtroStatus = "todas"; // [AJUSTADO] Nome padronizado
 
-    taskForm.addEventListener("submit", (event) => {
-        event.preventDefault();
+// 3. FUNÇÕES DE MEMÓRIA (LocalStorage)
+function salvarDados() {
+    localStorage.setItem("agenda_saas", JSON.stringify(categorias));
+}
 
-        const texto = input.value;
-        if(texto === "") return;
- 
-        if (!tipo.value) {
-            alert("Crie uma categoria antes de adicionar tarefas!");
-            return;
+function carregarDados() {
+    const dadosSalvos = localStorage.getItem("agenda_saas");
+    if (dadosSalvos) {
+        categorias = JSON.parse(dadosSalvos);
+        renderizarAgenda(); 
+    }
+}
+
+// 4. FUNÇÃO DE RENDERIZAÇÃO
+function renderizarAgenda() {
+    mainContainer.innerHTML = "";
+    
+    // [RECOLOCADO] Precisamos limpar e resetar o select sempre
+    selectCat.innerHTML = '<option value="" disabled selected>Escolha a categoria</option>';
+
+    categorias.forEach((cat) => {
+        const secao = document.createElement("section");
+        secao.className = "category-section";
+        secao.innerHTML = `
+            <div class="category-header">
+                <h2>${cat.nome}</h2>
+                <button class="btn-delete-cat">Excluir</button>
+            </div>
+            <ol class="task-list"></ol>
+        `;
+        secao.querySelector(".btn-delete-cat").onclick = () => removerCategoria(cat.id);
+
+        // A PENEIRA (Filtro)
+        let tarefasFiltradas = cat.tarefas;
+
+     // Tente trocar por esta versão mais moderna:
+        if (filtroStatus === "pendentes") {
+    tarefasFiltradas = cat.tarefas.filter(t => !t.concluida); // O sinal ! pega tudo que NÃO é true
+        } else if (filtroStatus === "concluidas") {
+    tarefasFiltradas = cat.tarefas.filter(t => t.concluida);  // Pega tudo que É true
         }
 
-        const container = document.querySelector(`#${tipo.value} .task-box`);
-        if (!container) return;
+        const listaOl = secao.querySelector("ol");
+        
+        tarefasFiltradas.forEach((tarefa) => {
+            const indexOriginal = cat.tarefas.indexOf(tarefa);
+            
+            const li = document.createElement("li");
+            const classeEstilo = tarefa.concluida ? "task-done" : "";
+            li.className = `task-item ${classeEstilo}`; 
 
-        const taskId = Date.now();
+            li.innerHTML = `
+                <span style="cursor: pointer;">${tarefa.texto}</span>
+                <button class="btn-delete-task">X</button>
+            `;
 
-        const tarefa = document.createElement("div");
-        tarefa.classList.add("task");
-        tarefa.dataset.id = taskId;
-        //Utilizado no futuro ao criar LocalStorage
+            li.querySelector("span").onclick = () => alternarTarefa(cat.id, indexOriginal);
+            li.querySelector(".btn-delete-task").onclick = () => removerTarefa(cat.id, indexOriginal);
 
-        const numero = container.querySelectorAll(".task").length + 1;
-
-        const numeroSpan = document.createElement("span");
-        numeroSpan.classList.add("task-number");
-        numeroSpan.textContent = numero + ".";
-
-        const textoTarefa = document.createElement("span");
-        textoTarefa.classList.add("task-text");
-        textoTarefa.textContent = texto;
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "X"
-        deleteBtn.classList.add("delete-task");
-
-        deleteBtn.addEventListener("click", () =>{
-            tarefa.remove();
+            listaOl.appendChild(li);
         });
 
-        tarefa.appendChild(numeroSpan);
-        tarefa.appendChild(textoTarefa);
-        tarefa.appendChild(deleteBtn);
+        mainContainer.appendChild(secao);
 
-        container.appendChild(tarefa);
-        input.value = "";
-
+        // [RECOLOCADO] Preencher o select para o formulário de tarefas
+        const opcao = document.createElement("option");
+        opcao.value = cat.id;
+        opcao.textContent = cat.nome;
+        selectCat.appendChild(opcao);
     });
+}
 
-    //Evento: ADICIONAR CATEGORIAS
+// 5. EVENTOS E LÓGICA
+formCat.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nomeInput = document.querySelector("#new-category");
     
-    categoryForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nomeCategoria = newCategoryInput.value.trim();
-        if (nomeCategoria === "") return;
+    const novaCategoria = {
+        id: "cat-" + Date.now(),
+        nome: nomeInput.value,
+        tarefas: []
+    };
 
-        const novaSecao = document.createElement("section");
-        const idCategoria = nomeCategoria.replace(/\s+/g, '-');
-        novaSecao.id = idCategoria;
+    categorias.push(novaCategoria);
+    nomeInput.value = "";
+    
+    renderizarAgenda();
+    salvarDados();
+});
 
-        //Melhorar geração de ID depois para evitar duplicatas
+formTask.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const textoInput = document.querySelector("#task");
+    const idSelecionado = selectCat.value;
 
-        const titulo = document.createElement("h2");
-        titulo.textContent = nomeCategoria;
+    const categoriaAlvo = categorias.find(c => c.id === idSelecionado);
+    
+    if (categoriaAlvo) {
+        categoriaAlvo.tarefas.push({
+            texto: textoInput.value,
+            concluida: false
+        });
+        
+        renderizarAgenda();
+        salvarDados();
+    }
+});
 
-        const container = document.createElement("div");
-        container.classList.add("task-box");
+function removerCategoria(id) {
+    if(confirm("Deseja realmente excluir esta categoria?")) {
+        categorias = categorias.filter(c => c.id !== id);
+        renderizarAgenda();
+        salvarDados();
+    }
+}
 
-        novaSecao.appendChild(titulo);
-        novaSecao.appendChild(container);
-        main.appendChild(novaSecao);
+function removerTarefa(catId, tarefaIndex) {
+    const categoria = categorias.find(c => c.id === catId);
+    if (categoria) {
+        categoria.tarefas.splice(tarefaIndex, 1);
+        renderizarAgenda();
+        salvarDados();
+    }
+}
 
-        const novaOpcao = document.createElement("option");
-        novaOpcao.value = idCategoria;
-        novaOpcao.textContent = nomeCategoria;
-        tipo.appendChild(novaOpcao);
+function alternarTarefa(catId, index){
+    const categoria = categorias.find(c => c.id === catId);
+    if (categoria && categoria.tarefas[index]) {
+        categoria.tarefas[index].concluida = !categoria.tarefas[index].concluida;
+        renderizarAgenda();
+        salvarDados();
+    }
+}
 
-        newCategoryInput.value = "";
-    });
+function mudarFiltro(novoFiltro) {
+    filtroStatus = novoFiltro;
+    renderizarAgenda();
+}
+
+// 6. INICIALIZAÇÃO
+carregarDados();

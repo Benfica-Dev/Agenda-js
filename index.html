@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Minha Agenda</title>
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
     
@@ -15,30 +14,33 @@
         </nav>
     </header>
 
- <section>
-    <form id="task-form">
-        <label for="task">Tarefa</label>
-        <input type="text" id="task" name="task" required>
-           
-            <select name="task-type" id="task-type">
-
+    <section>
+        <form id="task-form">
+            <label for="task">Tarefa</label>
+            <input type="text" id="task" name="task" required>
+            
+            <label for="task-type">Categoria</label>
+            <select name="task-type" id="task-type" required>
+                <option value="" disabled selected>-- Selecione uma categoria --</option>
             </select>
 
             <button type="submit" id="add-task">Adicionar Tarefa</button>
-    </form>
+        </form>
 
-    <form id="category-form">
-        <label for="new-category">Nova Categoria</label>
-        <input type="text" id="new-category" required>
-        <button type="submit" id="add-category">Criar Categoria</button>
-    </form>
- </section>
+        <form id="category-form">
+            <label for="new-category">Nova Categoria</label>
+            <input type="text" id="new-category" required>
+            <button type="submit" id="add-category">Criar Categoria</button>
+        </form>
+    </section>
 
-  <main>
+    <button onclick="mudarFiltro('todas')">Todas</button>
+    <button onclick="mudarFiltro('pendentes')">Pendentes</button>
+    <button onclick="mudarFiltro('concluidas')">Concluidas</button>
+
+    <main id="app-container">
+        </main>
     
-    </main>
-    
+    <script src="script.js" defer></script>
 </body>
-
-<script src="script.js" defer></script>
 </html>
