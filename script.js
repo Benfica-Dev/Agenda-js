@@ -142,10 +142,18 @@ function alternarTarefa(catId, index){
     }
 }
 
-function mudarFiltro(novoFiltro) {
+function mudarFiltro(novoFiltro, botaoClicado) {
+   
     filtroStatus = novoFiltro;
+
+    const botoes = document.querySelectorAll('.filter-btn');
+    botoes.forEach(btn => btn.classList.remove('active'));
+
+    if (botaoClicado) {
+        botaoClicado.classList.add('active');
+    }
+
     renderizarAgenda();
 }
-
 // 6. INICIALIZAÇÃO
 carregarDados();

@@ -9,11 +9,13 @@ Projeto de uma agenda simples desenvolvida em JavaScript, com foco em manipulaç
 - Numeração automática das tarefas
 - Remoção individual de tarefas
 - Interface simples e funcional
+- Dados salvos ao atualizar a página
+- Riscar tarefas já feitas
+- Visualizar de forma individual tarefas feitas e não feitas
 
 ## Limitações
 
 - Não possui banco de dados
-- Os dados não são salvos ao recarregar a página
 - Não utiliza frameworks ou bibliotecas externas
 
 ## Tecnologias Utilizadas

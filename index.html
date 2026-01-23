@@ -34,9 +34,11 @@
         </form>
     </section>
 
-    <button onclick="mudarFiltro('todas')">Todas</button>
-    <button onclick="mudarFiltro('pendentes')">Pendentes</button>
-    <button onclick="mudarFiltro('concluidas')">Concluidas</button>
+   <div class="filter-container">
+    <button class="filter-btn active" onclick="mudarFiltro('todas', this)">Todas</button>
+    <button class="filter-btn" onclick="mudarFiltro('pendentes', this)">Pendentes</button>
+    <button class="filter-btn" onclick="mudarFiltro('concluidas', this)">Concluídas</button>
+</div>
 
     <main id="app-container">
         </main>
