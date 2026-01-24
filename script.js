@@ -24,30 +24,33 @@ function carregarDados() {
 // 4. FUNÇÃO DE RENDERIZAÇÃO
 function renderizarAgenda() {
     mainContainer.innerHTML = "";
-    
-    // [RECOLOCADO] Precisamos limpar e resetar o select sempre
+
     selectCat.innerHTML = '<option value="" disabled selected>Escolha a categoria</option>';
 
     categorias.forEach((cat) => {
-        const secao = document.createElement("section");
+
+    const total = cat.tarefas.length;
+    const concluidas = cat.tarefas.filter(t => t.concluida).length;
+    const textoProgresso = total > 0 ? `(${concluidas}/${total})` : "";
+
+    const secao = document.createElement("section");
         secao.className = "category-section";
         secao.innerHTML = `
-            <div class="category-header">
-                <h2>${cat.nome}</h2>
-                <button class="btn-delete-cat">Excluir</button>
-            </div>
-            <ol class="task-list"></ol>
-        `;
+    <div class="category-header">
+        <h2>${cat.nome} <span class="badge-progresso">${textoProgresso}</span></h2>
+        <button class="btn-delete-cat">Excluir Categoria</button>
+    </div>
+    <ol class="task-list"></ol>
+`;
         secao.querySelector(".btn-delete-cat").onclick = () => removerCategoria(cat.id);
 
         // A PENEIRA (Filtro)
         let tarefasFiltradas = cat.tarefas;
 
-     // Tente trocar por esta versão mais moderna:
         if (filtroStatus === "pendentes") {
-    tarefasFiltradas = cat.tarefas.filter(t => !t.concluida); // O sinal ! pega tudo que NÃO é true
+    tarefasFiltradas = cat.tarefas.filter(t => !t.concluida); 
         } else if (filtroStatus === "concluidas") {
-    tarefasFiltradas = cat.tarefas.filter(t => t.concluida);  // Pega tudo que É true
+    tarefasFiltradas = cat.tarefas.filter(t => t.concluida);  
         }
 
         const listaOl = secao.querySelector("ol");
@@ -68,11 +71,11 @@ function renderizarAgenda() {
             li.querySelector(".btn-delete-task").onclick = () => removerTarefa(cat.id, indexOriginal);
 
             listaOl.appendChild(li);
+            
         });
 
         mainContainer.appendChild(secao);
 
-        // [RECOLOCADO] Preencher o select para o formulário de tarefas
         const opcao = document.createElement("option");
         opcao.value = cat.id;
         opcao.textContent = cat.nome;

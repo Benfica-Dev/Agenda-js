@@ -123,3 +123,14 @@ button:hover{
     border-color: #007bff;
     box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
 }
+
+.badge-progresso {
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.5em;
+    vertical-align: middle;
+    margin-left: 10px;
+    font-weight: bold;
+}
