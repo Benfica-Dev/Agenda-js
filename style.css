@@ -68,14 +68,35 @@ input:focus {
     background-color: #f9f9f9;
 }
 
-button {
+.btn btn-add{
     cursor: pointer;
     padding: 5px 10px;
-    border-radius: 5px;
+    border-radius: 2px;
 }
 
-button:hover{
-    background-color: #ffffff;
+.btn btn-add:hover{
+    color: #ccc;
+}
+
+.btn-delete-task, .btn-delete-cat {
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0 5px;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.btn-delete-task:hover{
+    color: #ff4d4d; 
+    transform: scale(1.2);
+}
+
+.btn-delete-cat:hover{
+    color: #ff4d4d; 
+    transform: scale(1.2);
 }
 
 .task-done{
@@ -129,8 +150,29 @@ button:hover{
     color: #333;
     padding: 2px 8px;
     border-radius: 12px;
-    font-size: 0.5em;
+    font-size: 0.8em;
     vertical-align: middle;
     margin-left: 10px;
     font-weight: bold;
+}
+
+.category-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+.title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #333;
 }

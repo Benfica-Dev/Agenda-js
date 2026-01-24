@@ -6,7 +6,7 @@ const selectCat = document.querySelector("#task-type");
 
 // 2. O ESTADO (Dados)
 let categorias = []; 
-let filtroStatus = "todas"; // [AJUSTADO] Nome padronizado
+let filtroStatus = "todas"; 
 
 // 3. FUNÇÕES DE MEMÓRIA (LocalStorage)
 function salvarDados() {
@@ -35,10 +35,14 @@ function renderizarAgenda() {
 
     const secao = document.createElement("section");
         secao.className = "category-section";
-        secao.innerHTML = `
+       
+    secao.innerHTML = `
     <div class="category-header">
-        <h2>${cat.nome} <span class="badge-progresso">${textoProgresso}</span></h2>
-        <button class="btn-delete-cat">Excluir Categoria</button>
+        <div class="title-group">
+            <h2>${cat.nome}</h2>
+            <span class="badge-progresso">${textoProgresso}</span>
+        </div>
+        <button class="btn-delete-cat" title="Excluir Categoria">X</button>
     </div>
     <ol class="task-list"></ol>
 `;
