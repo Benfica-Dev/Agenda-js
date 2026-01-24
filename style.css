@@ -7,18 +7,51 @@ body {
 header {
     background-color: white;
     border-radius: 10px;
-    text-align: center;
-    gap: 12px;
     margin: 25px auto;
     padding: 10px 20px;
-    width: 1000px;
-    justify-content: center;
+    max-width: 1000px; 
+    width: 90%;      
     display: flex;
+    justify-content: center;
     border-bottom: 3px solid #666;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
 }
 
 h1{
     font-size: 30px;
+}
+
+.forms-container {
+    display: flex;
+    justify-content: center; 
+    align-items: flex-end;   
+    gap: 20px;              
+    padding: 20px 0;
+    width: 100%;
+}
+
+#task-form, #category-form {
+    display: flex;
+    flex-direction: row;     
+    align-items: flex-end;   
+    gap: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+input, select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #007bff;
 }
 
 .task, .task-item{
